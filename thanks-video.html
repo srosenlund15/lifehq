@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Thank you | Life HQ</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { --charcoal:#1a1a1a; --gold:#C8A74C; --slate:#E6E6E6; --line:#2e2e2e; --muted:#a6a6a6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--charcoal); color:var(--slate); font-family:'Inter',sans-serif; font-weight:300; line-height:1.6; min-height:100vh; display:flex; flex-direction:column; }
+    header { padding:28px 24px; text-align:center; }
+    header a { color:var(--slate); text-decoration:none; font-weight:900; font-size:22px; letter-spacing:-0.5px; }
+    header a span { color:var(--gold); }
+    main { flex:1; width:100%; max-width:680px; margin:0 auto; padding:48px 24px 72px; }
+    .eyebrow { color:var(--gold); font-weight:600; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:20px; }
+    h1 { font-weight:900; font-size:clamp(40px,8vw,64px); line-height:1.05; letter-spacing:-2px; color:var(--slate); margin-bottom:24px; }
+    h1 em { font-family:'Playfair Display',serif; font-weight:400; font-style:italic; color:var(--gold); letter-spacing:-1px; }
+    .lead { font-size:18px; color:var(--slate); margin-bottom:40px; }
+    .steps { list-style:none; border-top:1px solid var(--line); counter-reset:s; }
+    .steps li { counter-increment:s; display:flex; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); }
+    .steps li::before { content:counter(s); flex:0 0 32px; height:32px; border:1px solid var(--gold); border-radius:50%; color:var(--gold); font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .steps strong { display:block; font-weight:600; color:var(--slate); margin-bottom:2px; }
+    .steps span { color:var(--muted); font-size:15px; }
+    .help { margin-top:40px; color:var(--muted); font-size:15px; }
+    .help a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(200,167,76,.4); }
+    footer { padding:24px; text-align:center; color:#6f6f6f; font-size:13px; border-top:1px solid var(--line); }
+    footer a { color:#6f6f6f; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header><a href="/">Life<span>HQ</span></a></header>
+  <main>
+    <p class="eyebrow">Purchase confirmed</p>
+    <h1>Welcome to <em>Life HQ</em>.</h1>
+    <p class="lead">Your template and your training video are on their way to the email address you used at checkout.</p>
+    <ol class="steps">
+      <li><div><strong>Open the email</strong><span>It contains your link to add Life HQ to your Notion workspace and your access to the training video.</span></div></li>
+      <li><div><strong>Add it to Notion</strong><span>Follow the link and choose Duplicate. Life HQ is now yours to edit.</span></div></li>
+      <li><div><strong>Watch the training video</strong><span>It walks you through the system.</span></div></li>
+      <li><div><strong>Start at the Command Center</strong><span>Open it first each day. Capture what is on your mind, then sort it.</span></div></li>
+    </ol>
+    <p class="help">If nothing arrives within 15 minutes, check your spam folder, then email <a href="mailto:info@lifeheadquarters.co">info@lifeheadquarters.co</a> with the address you used at checkout.</p>
+  </main>
+  <footer><a href="/">lifeheadquarters.co</a></footer>
+</body>
+</html>
