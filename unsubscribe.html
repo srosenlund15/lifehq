@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe | Life Headquarters</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lifeheadquarters.co/unsubscribe.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lifeheadquarters.co/unsubscribe.html">
+<meta property="og:title" content="Unsubscribe | Life Headquarters">
+<meta property="og:description" content="How Life Headquarters handles your information.">
+<meta property="og:image" content="https://lifeheadquarters.co/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+.btn:hover{background:#7A5F14!important;color:#fff!important;border-color:#7A5F14!important}
+@media (max-width:520px){.lhs{--s:0.4;flex-wrap:wrap;gap:6px 14px !important;padding:12px 14px !important}.lhs .lhv{flex:1 1 100% !important;justify-content:flex-start !important;padding-left:38px}.lhs>span:nth-child(2){flex:1 1 0 !important}.lhc{--s:0.4}}
+
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+@media (max-width:760px){h1{font-size:44px!important}h2{font-size:32px!important}#book h2{font-size:34px!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FB9SVYFBDN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-FB9SVYFBDN");</script>
+</head>
+<body><div style="width:100%;background:#EFEFEF;color:#1a1a1a;font-family:Inter,sans-serif;font-weight:300;font-size:18px;line-height:1.6;box-sizing:border-box">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<header style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid #1a1a1a">
+<a href="/" style="text-decoration:none;color:inherit;font-size:26px;font-weight:900;letter-spacing:-0.02em">Life<span style="color:#7A5F14">HQ</span></a>
+<nav style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:14px;font-weight:600">
+<a href="agents.html" style="text-decoration:none">Agents</a>
+<a href="/#brain" style="text-decoration:none">Second Brain</a>
+<a href="/#process" style="text-decoration:none">Process</a>
+<a href="template.html" style="text-decoration:none;">Template</a>
+<a href="/#about" style="text-decoration:none">About</a>
+<a class="btn" href="https://calendar.app.google/KKSgSj5c2xTk9nCn8" target="_blank" rel="noopener" style="text-decoration:none;background:#1a1a1a;color:#EFEFEF;padding:12px 20px">Book a Free Call</a>
+</nav>
+</header></div>
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box"><section style="padding:80px 0 96px"><div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7A5F14;margin-bottom:12px">Email</div><h1 style="margin:0 0 16px;font-size:48px;line-height:1.05;font-weight:900;letter-spacing:-0.03em">Unsubscribe</h1><p id="un-text" style="margin:0 0 28px;max-width:640px;font-size:17px;font-weight:400">Enter your email address to stop getting emails from Life Headquarters.</p><form id="un-form" style="display:flex;flex-direction:column;gap:14px;max-width:420px"><input id="un-email" name="email" type="email" required placeholder="you@example.com" style="font:inherit;font-size:16px;padding:14px 16px;border:1px solid #1a1a1a;background:#fff;border-radius:0"><button id="un-btn" type="submit" style="font:inherit;font-size:15px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;background:#1a1a1a;color:#C8A74C;border:0;padding:16px 24px;cursor:pointer">Unsubscribe</button><div id="un-msg" style="font-size:16px;min-height:24px"></div></form></section>
+<script>
+(function(){
+var ENDPOINT="https://script.google.com/macros/s/AKfycbzBS2i2aFyYCBYJwuIo2NH_Dqums4HNNdqy28hFDOtbe7CEx6Z1-u7Wy3qP8Wk38e9qBQ/exec";
+var f=document.getElementById("un-form"),em=document.getElementById("un-email"),msg=document.getElementById("un-msg"),btn=document.getElementById("un-btn");
+var q=new URLSearchParams(location.search).get("e");if(q){em.value=q;}
+f.addEventListener("submit",function(ev){
+ev.preventDefault();
+var email=em.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="Enter a valid email address.";return;}
+btn.disabled=true;btn.textContent="Working...";
+var body=new URLSearchParams({email:email,action:"unsub"});
+var done=function(){msg.textContent="You are unsubscribed. You will not get more emails from Life Headquarters.";btn.textContent="Done";};
+fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(done,function(){msg.textContent="Something went wrong. Email info@lifeheadquarters.co and we will remove you.";btn.disabled=false;btn.textContent="Unsubscribe";});
+});
+})();
+</script></div>
+<footer style="background:#1a1a1a;color:#d0d0d0;padding:32px 0;font-size:14px"><div style="max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between"><span>Life Headquarters</span><span><a href="mailto:info@lifeheadquarters.co" style="text-decoration:none">info@lifeheadquarters.co</a> &nbsp;&nbsp; <a href="terms.html" style="text-decoration:none">Terms</a> &nbsp;&nbsp; <a href="privacy.html" style="text-decoration:none">Privacy</a></span></div></footer>
+</div>
+</body>
+</html>
