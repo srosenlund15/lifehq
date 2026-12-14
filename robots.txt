@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /thanks-video.html
+Disallow: /unsubscribe.html
+Sitemap: https://lifeheadquarters.co/sitemap.xml
