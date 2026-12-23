@@ -235,6 +235,7 @@ img{max-width:100%}
 </form>
 </div>
 </div>
+<div id="bb-bar" role="status" style="position:sticky;bottom:0;z-index:5;margin-top:24px;background:#1a1a1a;color:#EFEFEF;border-top:4px solid #C8A74C;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center"><span id="bb-barcount" style="font-size:15px;font-weight:600">0 of 3 picked</span><span id="bb-barprice" style="font-size:28px;font-weight:900;color:#C8A74C">$474</span></div>
 </section>
 <section id="faq" style="padding-bottom:96px">
 <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7A5F14;margin-bottom:12px">Questions</div>
@@ -307,6 +308,8 @@ list.textContent="";
 picked.forEach(function(x){var r=document.createElement("div");r.textContent=x;list.appendChild(r);});
 document.getElementById("bb-status").textContent=n<3?"Pick "+(3-n)+" more to complete your bundle":"Your bundle is complete";
 document.getElementById("bb-total").textContent="$"+(474+75*Math.max(0,n-3));
+document.getElementById("bb-barcount").textContent=document.getElementById("bb-count").textContent;
+document.getElementById("bb-barprice").textContent=document.getElementById("bb-total").textContent+(sub?" + $19/mo":"");
 subEl.style.borderColor=sub?"#C8A74C":"#555";
 subEl.style.background=sub?"#2a2616":"transparent";
 subEl.setAttribute("aria-checked",sub?"true":"false");
