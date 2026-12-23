@@ -86,7 +86,7 @@ details.agent-details summary{cursor:pointer;font-weight:700;font-size:14px;colo
 @media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){.sec{padding-bottom:44px}.g2{grid-template-columns:minmax(0,1fr);gap:14px}.card{padding:18px}.lead{font-size:16px;margin-bottom:20px}.btns>a{flex:1 1 100%;box-sizing:border-box}.ul li{padding:6px 0;font-size:14px}.h2{margin-bottom:10px}.about img{width:140px!important;flex-basis:140px!important}.g3{gap:14px}}
 </style><style>#bb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#bb-side{position:sticky;top:90px;max-height:calc(100vh - 106px);overflow:auto}#bb-bar{display:none}
-@media(max-width:900px){#bb-wrap{grid-template-columns:minmax(0,1fr)!important}#bb-side{position:static;max-height:none}#bb-bar{display:flex}}
+@media(max-width:900px){#bb-wrap{grid-template-columns:minmax(0,1fr)!important}#bb-side{position:static;max-height:none}#bb-bar.on{display:flex}}
 @media(max-width:520px){#bb-grid{grid-template-columns:minmax(0,1fr)}}</style></head><body>
 <div style="width:100%;background:#EFEFEF;color:#1a1a1a;font-family:Inter,sans-serif;font-weight:300;font-size:18px;line-height:1.6;box-sizing:border-box">
 <header style="position:sticky;top:0;z-index:100;background:#EFEFEF"><div class="hd" style="max-width:1200px;margin:0 auto;padding:18px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background-image:linear-gradient(#1a1a1a,#1a1a1a);background-size:calc(100% - 64px) 1px;background-position:center bottom;background-repeat:no-repeat">
@@ -122,9 +122,9 @@ details.agent-details summary{cursor:pointer;font-weight:700;font-size:14px;colo
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button type="submit" style="border:0;background:#C8A74C;color:#1a1a1a;padding:14px 24px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer">Join the Waitlist</button>
 <div class="wl-msg" role="status" style="font-size:14px;font-weight:600;min-height:20px"></div>
-</form><div style="font-size:12px;font-weight:400">A 90-second live demo of Chief of Staff is coming soon. <a href="/#demo" style="color:#C8A74C">See what it covers →</a></div></div>
+</form></div>
 </div></div>
-<div id="bb-bar" style="position:sticky;bottom:0;z-index:5;margin-top:16px;background:#1a1a1a;color:#EFEFEF;border-top:4px solid #C8A74C;padding:10px 14px;gap:10px;justify-content:space-between;align-items:center"><div role="status"><div id="bb-barprice" style="font-size:24px;font-weight:900;color:#C8A74C;line-height:1.1">$474</div><div id="bb-barcount" style="font-size:12px;font-weight:600">Template + 2 bots</div></div><button type="button" id="bb-jump" class="b3" style="padding:10px 12px;font-size:13px">Review &amp; Join Waitlist ↓</button></div>
+<div id="bb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:50;box-sizing:border-box;background:#1a1a1a;color:#EFEFEF;border-top:4px solid #C8A74C;padding:10px 14px;gap:10px;justify-content:space-between;align-items:center"><div role="status"><div id="bb-barprice" style="font-size:24px;font-weight:900;color:#C8A74C;line-height:1.1">$474</div><div id="bb-barcount" style="font-size:12px;font-weight:600">Template + 2 bots</div></div><button type="button" id="bb-jump" class="b3" style="padding:10px 12px;font-size:13px">Review &amp; Join Waitlist ↓</button></div>
 </section>
 <section id="roadmap" class="sec">
 <div class="eye">Roadmap</div><h2 class="h2">Coming Soon (11 Agents in Development)</h2>
@@ -167,6 +167,8 @@ $("bb-barcount").textContent="Template + "+bots+" bots"+(sub?" + $19/mo":"");
 subEl.style.borderColor=sub?"#C8A74C":"#555";subEl.setAttribute("aria-checked",sub?"true":"false");$("bb-submark").textContent=sub?"\u2713":"";$("bb-submark").style.background=sub?"#C8A74C":"transparent";
 }
 render();
+var bar=$("bb-bar");function place(){var g=grid.getBoundingClientRect(),h=window.innerHeight,t=$("bb-total").getBoundingClientRect();bar.className=(g.top<h-140&&g.bottom>0&&t.top>h-70)?"on":"";}
+window.addEventListener("scroll",place,{passive:true});window.addEventListener("resize",place);place();
 })();
 </script>
 <script>
