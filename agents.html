@@ -200,8 +200,12 @@ img{max-width:100%}
 <section id="bundle" style="padding:56px 0 72px">
 <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7A5F14;margin-bottom:12px">The Agent Bundle</div>
 <h2 style="margin:0 0 12px;font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-0.03em">Build Your <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:#7A5F14">Bundle.</span></h2>
+<div style="background:#fff;border:1px solid #1a1a1a;border-top:6px solid #C8A74C;padding:24px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-bottom:24px">
+<div style="flex:0 1 auto"><div style="font-weight:900;font-size:56px;line-height:1;letter-spacing:-0.03em">$474</div><div style="font-size:14px;font-weight:600;color:#7A5F14;margin-top:8px">Starting bundle · extra agents +$75 each</div></div>
+<ul style="flex:1 1 320px;min-width:0;list-style:none;margin:0;padding:0"><li style="padding:10px 0;border-top:1px solid #d4d4d4;font-size:16px"><strong style="font-weight:700">Life HQ Notion Template included</strong> ($64 value)</li><li style="padding:10px 0;border-top:1px solid #d4d4d4;font-size:16px"><strong style="font-weight:700">Chief of Staff + LifeHQ Bot included</strong> (Implementation Specialist and Second Brain built in)</li><li style="padding:10px 0;border-top:1px solid #d4d4d4;font-size:16px"><strong style="font-weight:700">Pick 3 more agents</strong> (+$75 each for additional agents)</li></ul>
+</div>
 <p style="margin:0 0 8px;max-width:640px;font-size:20px;font-weight:700;line-height:1.35">Your working Second Brain, connected to the AI tools you already use.</p>
-<p style="margin:0 0 24px;max-width:640px;font-size:17px;font-weight:400">Chief of Staff and LifeHQ Bot are included. Pick 3 more agents. Comes with the Life HQ Template, a full walkthrough and how-to videos, so you set it up at your own pace.</p>
+<p style="margin:0 0 24px;max-width:640px;font-size:17px;font-weight:400">Comes with a full walkthrough and how-to videos, so you set it up at your own pace.</p>
 <div style="background:#fff;border:1px solid #1a1a1a;padding:24px;margin-bottom:32px;box-sizing:border-box">
 <div style="font-weight:800;font-size:20px;margin-bottom:8px">Your Implementation Specialist Is Built Into Chief of Staff</div>
 <p style="margin:0 0 10px;font-size:16px">There is no separate setup bot to import. You set the pace. Chief of Staff:</p>
@@ -212,10 +216,11 @@ img{max-width:100%}
 <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#1a1a1a;color:#EFEFEF;border-top:6px solid #C8A74C;padding:32px;display:flex;flex-direction:column;gap:14px">
 <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#C8A74C">Your Bundle</div>
 <div id="bb-count" style="font-size:15px;font-weight:600">0 of 3 picked</div>
+<div id="bb-status" role="status" style="font-size:13px;color:#C8A74C;margin-top:-8px">Pick 3 more to complete your bundle</div>
 <div id="bb-list" style="font-size:15px;line-height:1.6;color:#E6E6E6;min-height:48px"></div>
 <div id="bb-sub" role="checkbox" aria-checked="false" tabindex="0" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;user-select:none;padding:14px;box-sizing:border-box;border:1px solid #555;color:#EFEFEF"><span id="bb-submark" style="width:18px;height:18px;flex-shrink:0;margin-top:1px;border:1.5px solid #C8A74C;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;font-weight:900;color:#1a1a1a"></span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:700">Add Life HQ Membership, $19 a month</span><span style="font-size:13px;font-weight:400;line-height:1.5">Priority support, updates to the agents you purchase, the Life HQ community and first access to future agents.</span></span></div>
 <div style="border-top:1px solid #444;padding-top:14px">
-<div id="bb-total" style="font-weight:900;font-size:44px;line-height:1;letter-spacing:-0.03em;color:#C8A74C">Pick 3 more</div>
+<div id="bb-total" style="font-weight:900;font-size:44px;line-height:1;letter-spacing:-0.03em;color:#C8A74C">$474</div>
 <div style="font-size:13px;color:#d0d0d0;margin-top:8px">$474 covers 5 agents: Chief of Staff, LifeHQ Bot and 3 you pick. Each extra agent is $75. Includes the Life HQ Template.</div>
 <div id="bb-submsg" style="font-size:15px;font-weight:700;color:#EFEFEF;margin-top:10px;display:none">Plus $19 a month for the membership</div>
 </div>
@@ -298,9 +303,10 @@ var n=picked.length;
 document.getElementById("bb-count").textContent=n<=3?n+" of 3 picked":"3 picked, plus "+(n-3)+" extra";
 var list=document.getElementById("bb-list");
 list.textContent="";
-included.forEach(function(x){var r=document.createElement("div");r.textContent=x+" (included)";list.appendChild(r);});
+["Life HQ Notion Template"].concat(included).forEach(function(x){var r=document.createElement("div");r.textContent=x+" (Included)";list.appendChild(r);});
 picked.forEach(function(x){var r=document.createElement("div");r.textContent=x;list.appendChild(r);});
-document.getElementById("bb-total").textContent=n<3?"Pick "+(3-n)+" more":"$"+(474+75*(n-3));
+document.getElementById("bb-status").textContent=n<3?"Pick "+(3-n)+" more to complete your bundle":"Your bundle is complete";
+document.getElementById("bb-total").textContent="$"+(474+75*Math.max(0,n-3));
 subEl.style.borderColor=sub?"#C8A74C":"#555";
 subEl.style.background=sub?"#2a2616":"transparent";
 subEl.setAttribute("aria-checked",sub?"true":"false");
